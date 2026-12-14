@@ -1,0 +1,11 @@
+HX-77C   /   Recorder specification    •    RC-9
+
+X nets span sheets. T nets are sheet-local. Repeated input names share a driver. Splitter indices denote bit significance. Decd enable is active high. Unselected Decd and DMX outputs are low.
+
+Initialize storage Q and gate outputs low. Complementary storage outputs start high. Retain state between rows. Apply all inputs of a row simultaneously. Row 1 settles and establishes clock levels without an edge. The upper S and lower R pins are asynchronous active-high preset and clear. Open pins are inactive. Clear overrides preset. Both override clocking.
+
+Settle combinational logic, transparent latches and asynchronous controls before evaluating clock transitions. All flip-flops triggered together sample that settled state simultaneously. Repeat settling and edge evaluation after each update until quiescent. Record one sample per row.
+
+Q0–Q7   /   Chronological bits, four per hexadecimal digit, earliest bit most significant. Retain leading zeros.
+
+S1–S5   /   One continuous CRC-32/ISO-HDLC per sheet, reported as eight hex digits. For every settled sample scan all u-numbered components on that sheet in ascending numeric order. Log each output once regardless of fan-out. Log Q only for flip-flop and latch symbols, and Y0, Y1, Y2, Y3 in that order for Decd and DMX. Concatenate the samples as ASCII 0 and 1 without separators, padding or line endings.
